@@ -1,0 +1,1354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Wasa- Las Mejores Hamburguesas de Colombia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffeb3b;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #ffeb3b;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .order-btn {
+            background: #ffeb3b;
+            color: #d32f2f;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3);
+        }
+
+        .order-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 235, 59, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background:  url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            color: #d32f2f;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 25px rgba(255, 235, 59, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 235, 59, 0.6);
+            background: linear-gradient(45deg, #fff, #ffeb3b);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 3px solid #ffeb3b;
+        }
+
+        .cta-button.secondary:hover {
+            background: #ffeb3b;
+            color: #d32f2f;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #d32f2f;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 4rem;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: white;
+            color: #d32f2f;
+            padding: 1rem 2rem;
+            border: 2px solid #d32f2f;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: #d32f2f;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .menu-item-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e91e63;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 3;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4caf50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 3;
+        }
+
+        .menu-item-content {
+            padding: 2rem;
+        }
+
+        .menu-item-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .menu-item-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+        }
+
+        .old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 0.5rem;
+        }
+
+        .menu-item-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f5f5f5;
+            border-radius: 25px;
+            padding: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #b71c1c;
+            transform: scale(1.1);
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            background: linear-gradient(45deg, #d32f2f, #f44336);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(45deg, #b71c1c, #d32f2f);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.4);
+        }
+
+        /* Promociones Section */
+        .promo-section {
+            background: linear-gradient(135deg, #f37272 0%, #b9956e 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .promo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .promo-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .promo-description {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 2000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .cart-quantity-btn {
+            width: 25px;
+            height: 25px;
+            border: none;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .remove-item {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .cart-total {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-final {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d32f2f;
+            border-top: 2px solid #ddd;
+            padding-top: 0.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #d32f2f, #f44336);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: linear-gradient(45deg, #b71c1c, #d32f2f);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.4);
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            padding: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffeb3b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffeb3b;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #ffeb3b;
+            color: #d32f2f;
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-cart {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-cart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(211, 47, 47, 0.6);
+        }
+
+        .cart-count {
+            background: #ffeb3b;
+            color: #d32f2f;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                width: 100vw;
+                right: -100vw;
+            }
+
+            .floating-cart {
+                bottom: 10px;
+                right: 10px;
+                padding: 12px 15px;
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Success notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+        /* Pestañas tipo full-screen */
+html, body {
+height: 100%;
+  overflow: hidden; /* quita el scroll */
+margin: 0;
+padding: 0;
+}
+
+/* Oculta todas las secciones por defecto */
+
+
+/* Asegúrate de que tus secciones tengan height completo */
+.hero,
+.menu-section,
+.promo-section {
+height: 100vh;
+}
+
+/* Para que el body no tenga scroll */
+html, body {
+height: 100%;
+overflow: hidden;
+}
+/* Todas las secciones tipo pantalla completa */
+section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow-y: auto; /* permite scroll interno si el contenido no cabe */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* La sección visible */
+section.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 10;
+}
+
+/* Ajuste del header para que esté siempre visible */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+<div class="logo" style="gap:10px;">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#000; border-radius:50%; border:2px solid #ffeb3b">
+        <circle cx="23" cy="23" r="23" fill="#000"/>
+               <!-- Sombrero Vueltiao -->
+        <path d="M32 16 Q28 12 15 16 Q9 18 16 20 Q30 23 38 19 Q41 17 32 16" fill="#eee7db" stroke="#c2a87c" stroke-width="1.2"/>
+         <path d="M14 19 Q25 21 33 18" stroke="#b9956e" stroke-width="1"/>
+           <!-- Corazones -->
+        <path d="M19 12 C19 10 21 10 21 12 C21 10 23 10 23 12 Q23 14 21 15 Q19 14 19 12Z" fill="#00aaff"/>
+        <path d="M22.5 10.7 C22.5 9.8 23.5 9.8 23.5 10.7 C23.5 10 24.5 10 24.5 10.7 Q24.5 11.8 23.5 12.2 Q22.5 11.8 22.5 10.7Z" fill="#FFD600"/>
+        <path d="M26 12.5 C26 11.5 27.2 11.5 27.2 12.5 C27.2 11.8 28.4 11.8 28.4 12.5 Q28.4 13.6 27.2 14 Q26 13.6 26 12.5Z" fill="#e91e63"/>
+         <!-- "El Wasa" Letras coloreadas -->
+        <text x="9" y="29" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="8.8" fill="#FFEB3B" font-weight="bold">El</text>
+        <text x="21" y="29" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="8.8" fill="#fff" font-weight="bold">W</text>
+        <text x="29" y="29" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="8.8" fill="#FF3D00" font-weight="bold">asa</text>
+        <!-- Fast Food abajo -->
+        <text x="11" y="38.5" font-family="Arial, sans-serif" font-size="5" fill="#fff" font-weight="bold" letter-spacing="0.5">FAST FOOD</text>
+    </svg>
+    El Wasa
+</div>
+            <ul class="nav-links">
+                <li><a href="#inicio" onclick="scrollToSection('inicio')">Inicio</a></li>
+                <li><a href="#menu" onclick="scrollToSection('menu')">Menú</a></li>
+                <li><a href="#promociones" onclick="scrollToSection('promociones')">Promociones</a></li>
+                <li><a href="#ubicaciones" onclick="scrollToSection('ubicaciones')">Ubicaciones</a></li>
+                <li><a href="#contacto" onclick="scrollToSection('contacto')">Contacto</a></li>
+            </ul>
+            <button class="order-btn" onclick="toggleCart()">🛒 Pedidos (<span id="cartItemCount">0</span>)</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>🍔 El Wasa</h1>
+            <p>Las hamburguesas más deliciosas de Colombia desde 1983</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="cta-button" onclick="scrollToSection('menu')">
+                    🍽️ Ver Menú
+                </a>
+                <a href="#" class="cta-button secondary" onclick="orderDelivery()">
+                    🚚 Domicilios
+                </a>
+            </div>
+        </div>
+    </section>
+<!-- Promociones Section -->
+<section class="promo-section" id="promociones">
+    <h2 class="section-title">🎉 Promociones</h2>
+    <p class="section-subtitle">Aprovecha nuestras ofertas y combos especiales</p>
+    <div class="promo-grid">
+        <div class="promo-card">
+            <div class="promo-icon">🔥</div>
+            <h3 class="promo-title">Combo Wasa</h3>
+            <p class="promo-description">Hamburguesa + papas medianas + bebida por solo $19.900</p>
+        </div>
+        <div class="promo-card">
+            <div class="promo-icon">🥤</div>
+            <h3 class="promo-title">2x1 en Bebidas</h3>
+            <p class="promo-description">Todos los miércoles, compra una bebida y lleva la segunda gratis</p>
+        </div>
+    </div>
+</section>
+
+<!-- Ubicaciones Section -->
+<section class="menu-section" id="ubicaciones">
+    <div class="container">
+        <h2 class="section-title">📍 Ubicaciones</h2>
+        <p class="section-subtitle">Encuentra el restaurante más cercano</p>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">El Wasa Central</h3>
+                    <p class="menu-item-description">Carrera 7 # 32-15 Bogotá</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">El Wasa del Norte</h3>
+                    <p class="menu-item-description">Avenida 19 # 120-05 Bogotá</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contacto Section -->
+<section class="promo-section" id="contacto">
+    <h2 class="section-title">📞 Contacto</h2>
+    <p class="section-subtitle">¡Escríbenos para pedidos especiales o comentarios!</p>
+    <div class="container" style="max-width:600px; margin:auto;">
+        <form>
+            <input type="text" placeholder="Nombre" style="width:100%;padding:1rem;margin-bottom:1rem;">
+            <input type="email" placeholder="Correo" style="width:100%;padding:1rem;margin-bottom:1rem;">
+            <textarea placeholder="Mensaje" style="width:100%;padding:1rem;margin-bottom:1rem;"></textarea>
+            <button type="submit" class="cta-button">Enviar</button>
+        </form>
+    </div>
+</section>
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">🔥 Nuestro Menú</h2>
+            <p class="section-subtitle">Descubre nuestras deliciosas hamburguesas, papas, bebidas y más</p>
+            
+            <div class="menu-categories">
+    <button class="category-btn active" data-category="all">Todo</button>
+    <button class="category-btn" data-category="hamburguesas">🍔 Hamburguesas</button>
+    <button class="category-btn" data-category="papas">🍟 Papas</button>
+    <button class="category-btn" data-category="bebidas">🥤 Bebidas</button>
+    <button class="category-btn" data-category="postres">🧁 Postres</button>
+    <button class="category-btn" data-category="desgranados">🌽 Desgranados</button>
+</div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Desgranados -->
+<div class="menu-item" data-category="desgranados">
+    <div class="menu-item-image">
+    <img src="https://www.atrium.com.co/sites/default/files/images/productos/20220830-chuzo-mixto.jpg" alt="Desgranado Mixto">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Desgranado Mixto</h3>
+    <p class="menu-item-description">Mazorca desgranada con pollo, carne, queso, papas, salsas y todo el sabor colombiano.</p>
+    <div class="menu-item-price">$14.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Desgranado Mixto', 14900, 'https://images.unsplash.com/photo-1600596544240-25f748e08c05?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+
+<div class="menu-item" data-category="desgranados">
+    <div class="menu-item-image">
+    <img src="https://tofuu.getjusto.com/orioneat-local/resized2/J2xkYa9efFA9k6SY5-2400-x.webp" alt="Desgranado de Pollo">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Desgranado de Pollo</h3>
+    <p class="menu-item-description">Mazorca desgranada con pollo desmechado, queso, papitas y salsa tártara.</p>
+    <div class="menu-item-price">$12.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Desgranado de Pollo', 12900, 'https://images.unsplash.com/photo-1624528401501-d7721d6c0cb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+                <!-- Postres -->
+<div class="menu-item" data-category="postres">
+    <div class="menu-item-image">
+    <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Helado">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Helado Artesanal</h3>
+    <p class="menu-item-description">Delicioso helado artesanal con sabores de vainilla, chocolate o fresa.</p>
+    <div class="menu-item-price">$5.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Helado Artesanal', 5900, 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+
+<div class="menu-item" data-category="postres">
+    <div class="menu-item-image">
+    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brownie">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Brownie con Helado</h3>
+    <p class="menu-item-description">Brownie de chocolate caliente servido con bola de helado de vainilla.</p>
+    <div class="menu-item-price">$7.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Brownie con Helado', 7900, 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+                <!-- Bebidas -->
+<div class="menu-item" data-category="bebidas">
+    <div class="menu-item-image">
+    <img src="https://media.istockphoto.com/id/487787108/es/foto/can-of-coca-cola-sobre-hielo.jpg?s=612x612&w=0&k=20&c=P9lW89YLz4kdzrvj4TItEAS10J_wDAq3fAd21vVdk-c=" alt="Gaseosa">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Gaseosa CocaCocola</h3>
+    <p class="menu-item-description">Refrescante gaseosa de 350 ml, ideal para acompañar tus comidas.</p>
+    <div class="menu-item-price">$4.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Gaseosa 350 ml', 4900, 'https://images.unsplash.com/photo-1606788075761-68843a09c1f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+
+<div class="menu-item" data-category="bebidas">
+    <div class="menu-item-image">
+    <img src="https://mejorconsalud.as.com/wp-content/uploads/2015/08/batidos-rejuvenecedores.jpg" alt="Jugo natural">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Jugo Natural</h3>
+    <p class="menu-item-description">Jugo natural de frutas frescas (naranja, kiwi, fresa o mora).</p>
+    <div class="menu-item-price">$6.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Jugo Natural', 6900, 'https://images.unsplash.com/photo-1598515213703-fbc51e4da0da?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+                <!-- Papas -->
+<div class="menu-item" data-category="papas">
+    <div class="menu-item-image">
+    <img src="https://s3.amazonaws.com/rtvc-assets-senalcolombia.gov.co/s3fs-public/field/image/pais-verdadero-inventor-papas-fritas-dia-mundial-historia.jpg" alt="Papas medianas">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Papas Medianas</h3>
+    <p class="menu-item-description">Crujientes papas fritas medianas, perfectas para acompañar tu hamburguesa.</p>
+    <div class="menu-item-price">$9.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Papas Medianas', 9900, 'https://images.unsplash.com/photo-1606755962773-3ec4a5c041c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+
+<div class="menu-item" data-category="papas">
+    <div class="menu-item-image">
+    <img src="https://truffle-assets.tastemadecontent.net/12851a77-papas-fritas-con-cheddar_l_es_thumbmp4.png" alt="Papas grandes">
+    </div>
+    <div class="menu-item-content">
+    <h3 class="menu-item-name">Papas Grandes</h3>
+    <p class="menu-item-description">Porción grande de papas fritas, ideales para compartir.</p>
+    <div class="menu-item-price">$13.900</div>
+    <div class="menu-item-actions">
+        <div class="quantity-selector">
+        <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+        <span class="quantity-display">1</span>
+        <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('Papas Grandes', 13900, 'https://images.unsplash.com/photo-1594007654729-408a72a63e5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+        🛒 Agregar
+        </button>
+    </div>
+    </div>
+</div>
+                <!-- Hamburguesas -->
+                <div class="menu-item" data-category="hamburguesas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corralísima">
+                        <div class="discount-badge">-20%</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-name">Corralísima</h3>
+                        <p class="menu-item-description">Nuestra hamburguesa insignia con carne 100% res, queso cheddar, lechuga, tomate, cebolla y nuestra salsa especial.</p>
+                        <div class="menu-item-price">
+                            <span class="old-price">$28.900</span>
+                            $23.120
+                        </div>
+                        <div class="menu-item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Corralísima', 23120, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+                                🛒 Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="hamburguesas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Super Corral">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-name">Super Corral</h3>
+                        <p class="menu-item-description">Hamburguesa doble carne, doble queso, tocineta, lechuga, tomate y cebolla caramelizada.</p>
+                        <div class="menu-item-price">$34.900</div>
+                        <div class="menu-item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Super Corral', 34900, 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+                                🛒 Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item" data-category="hamburguesas">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Crispy Chicken">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-name">Crispy Chicken</h3>
+                        <p class="menu-item-description">Deliciosa pechuga de pollo apanada y frita, con lechuga fresca, tomate y mayonesa.</p>
+                        <div class="menu-item-price">$26.900</div>
+                        <div class="menu-item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="changeQuantity(this, -1)">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Crispy Chicken', 26900, 'https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80', this)">
+                                🛒 Agregar
+                                </button>
+                                
+<script>
+  // Esta parte es para que funcione el cambio de menú, no cambiar :v
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.category-btn');
+    const items = document.querySelectorAll('.menu-item');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Quitar la clase active de todos los botones
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const category = btn.dataset.category;
+
+        // Filtrar los items
+        items.forEach(item => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block'; // mostrar
+          } else {
+            item.style.display = 'none'; // ocultar
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<script>
+let cart = [];
+
+// Función para abrir/cerrar carrito
+function toggleCart() {
+  const sidebar = document.querySelector('.cart-sidebar');
+  const overlay = document.querySelector('.overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('active');
+}
+
+// Función para agregar al carrito
+function addToCart(name, price, img, button) {
+  const menuItem = button.closest('.menu-item');
+  const quantity = parseInt(menuItem.querySelector('.quantity-display').textContent);
+
+  // Revisar si ya está en el carrito
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.quantity += quantity;
+  } else {
+    cart.push({ name, price, img, quantity });
+  }
+
+  updateCartUI();
+showNotification(`${name} agregado al carrito`);
+}
+
+
+// Cambiar cantidad antes de agregar
+function changeQuantity(btn, delta) {
+  const display = btn.parentElement.querySelector('.quantity-display');
+  let qty = parseInt(display.textContent);
+  qty += delta;
+  if (qty < 1) qty = 1;
+  display.textContent = qty;
+}
+
+// Actualizar la interfaz del carrito
+function updateCartUI() {
+  const cartItemsContainer = document.querySelector('.cart-items');
+  const cartCount = document.getElementById('cartItemCount');
+  const totalPriceEl = document.getElementById('totalPrice');
+
+  if (!cartItemsContainer) return; // Si no existe el carrito todavía
+
+  cartItemsContainer.innerHTML = '';
+  let total = 0;
+  let totalItems = 0;
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<p class="empty-cart">Tu carrito está vacío</p>';
+  } else {
+    cart.forEach((item, index) => {
+      total += item.price * item.quantity;
+      totalItems += item.quantity;
+
+      const div = document.createElement('div');
+      div.classList.add('cart-item');
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" class="cart-item-image">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+          <div class="cart-item-quantity">
+            <button class="cart-quantity-btn" onclick="changeCartQuantity(${index}, -1)">-</button>
+            <span>${item.quantity}</span>
+            <button class="cart-quantity-btn" onclick="changeCartQuantity(${index}, 1)">+</button>
+            <button class="remove-item" onclick="removeCartItem(${index})">Eliminar</button>
+          </div>
+        </div>
+      `;
+      cartItemsContainer.appendChild(div);
+    });
+  }
+
+  if (cartCount) cartCount.textContent = totalItems;
+if (totalPriceEl) totalPriceEl.textContent = `$${total.toLocaleString()}`;
+
+
+}
+
+// Cambiar cantidad dentro del carrito
+function changeCartQuantity(index, delta) {
+  cart[index].quantity += delta;
+  if (cart[index].quantity < 1) cart[index].quantity = 1;
+  updateCartUI();
+}
+
+// Eliminar un producto del carrito
+function removeCartItem(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+// Función para notificaciones
+function showNotification(msg) {
+  let notification = document.createElement('div');
+  notification.className = 'notification';
+  notification.textContent = msg;
+  document.body.appendChild(notification);
+  setTimeout(() => {
+    notification.classList.add('show');
+  }, 10);
+  setTimeout(() => {
+    notification.classList.remove('show');
+    setTimeout(() => document.body.removeChild(notification), 300);
+  }, 2000);
+}
+
+// Cerrar carrito al hacer clic fuera
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay';
+  overlay.onclick = toggleCart;
+  document.body.appendChild(overlay);
+
+  // Crear estructura del carrito si no existe
+  if (!document.querySelector('.cart-sidebar')) {
+    const cartSidebar = document.createElement('div');
+    cartSidebar.className = 'cart-sidebar';
+    cartSidebar.innerHTML = `
+      <div class="cart-header">
+        <h2 class="cart-title">🛒 Tu Pedido</h2>
+        <button class="close-cart" onclick="toggleCart()">✖</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-total">
+        <div class="total-line">
+          <span>Total:</span>
+          <span id="totalPrice">$0</span>
+        </div>
+      </div>
+      <button class="checkout-btn" onclick="alert('¡Pedido realizado!')">Finalizar Pedido</button>
+    `;
+    document.body.appendChild(cartSidebar);
+  }
+});
+</script>
+<script>
+const sections = document.querySelectorAll("section");
+
+function scrollToSection(id) {
+  sections.forEach(sec => sec.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+}
+
+// Activa por defecto la sección "inicio"
+document.addEventListener("DOMContentLoaded", () => {
+  scrollToSection("inicio");
+});
+</script>
+
+</body>
+</html>
